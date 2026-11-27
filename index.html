@@ -60,8 +60,9 @@ const blocks=[]; // {bx,by,shops:[{side,t,name,color}]}
 for(let i=0;i<NB;i++)for(let j=0;j<NB;j++){
   const bx=RW+i*CELL,by=RW+j*CELL,shops=[];
   const n=1+Math.floor(Math.random()*3);
+  const sides=[0,1,2,3].sort(()=>Math.random()-0.5);
   for(let s=0;s<n;s++){
-    shops.push({side:Math.floor(Math.random()*4),t:0.25+0.5*Math.random(),
+    shops.push({side:sides[s],t:0.3+0.4*Math.random(),
       name:SHOP_NAMES[Math.floor(Math.random()*SHOP_NAMES.length)],
       color:NEON[Math.floor(Math.random()*NEON.length)]});
   }
